@@ -1,16 +1,16 @@
 # 🎮 Giochi per imparare
 
-Pagina di index dei giochi, delle animazioni e dei video: https://bruceketta83.github.io/
+Pagina di index dei giochi e delle lezioni: https://bruceketta83.github.io/
 
 | Gioco | Repo | Indirizzo |
 | :--- | :--- | :--- |
 | 🏝️ Il Segreto dell'Isola di Espo-Nentia | [espo-nentia](https://github.com/bruceketta83/espo-nentia) | https://bruceketta83.github.io/espo-nentia/ |
 
-## Animazioni e video
+## Lezioni
 
-Animazioni, video e pagine interattive sono nel repo [animazioni](https://github.com/bruceketta83/animazioni): https://bruceketta83.github.io/animazioni/
+Le lezioni (video, film, pagine interattive, quiz e flashcard) sono nel repo [animazioni](https://github.com/bruceketta83/animazioni): https://bruceketta83.github.io/animazioni/
 
-Per aggiungere un'animazione segui il README di quel repo. Poi copia una scheda nella sezione "Animazioni e video" di `index.html` e metti la copertina in `img/`.
+La sezione «Lezioni» di `index.html` ha un riquadro per materia (Geografia, Geometria, Scienze) che apre `animazioni/#materia`. Il numero di lezioni si legge da `animazioni/lezioni.json`: per una nuova lezione non serve cambiare questa pagina. Per una nuova materia copia un riquadro, cambia `href`, `data-materia`, icona, testo e copertina in `img/`.
 
 ## Come aggiungere un gioco
 

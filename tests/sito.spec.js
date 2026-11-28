@@ -5,11 +5,18 @@ test('la pagina dei giochi mostra la scheda di Espo-Nentia senza errori', async 
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  // Il repo delle lezioni non è servito in locale: risponde un elenco di prova.
+  await page.route('**/animazioni/lezioni.json', r => r.fulfill({ json: { lezioni: [
+    { materia: 'geografia' }, { materia: 'scienze' }, { materia: 'scienze' }] } }));
   await page.goto('./');
   const card = page.locator('a.card[href="espo-nentia/"]');
   await expect(card).toBeVisible();
   await expect(card).toContainText('Espo-Nentia');
-  await expect(page.locator('a.card[href="animazioni/parallelogramma/"]')).toBeVisible();
+  // Un riquadro per materia, con il numero di lezioni letto da lezioni.json.
+  for (const m of ['geografia', 'geometria', 'scienze']) await expect(page.locator(`a.card[href="animazioni/#${m}"]`)).toBeVisible();
+  await expect(page.locator('a[href="animazioni/#geografia"] .n')).toHaveText('1 lezione');
+  await expect(page.locator('a[href="animazioni/#geometria"] .n')).toHaveText('0 lezioni');
+  await expect(page.locator('a[href="animazioni/#scienze"] .n')).toHaveText('2 lezioni');
   await expect(page.locator('a[href="animazioni/"]')).toBeVisible();
   for (const img of await page.locator('a.card img').all()) {
     expect(await img.evaluate(i => i.complete && i.naturalWidth > 0)).toBe(true);
