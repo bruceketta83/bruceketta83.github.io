@@ -13,9 +13,10 @@ test('la pagina dei giochi mostra la scheda di Espo-Nentia senza errori', async 
   await expect(card).toBeVisible();
   await expect(card).toContainText('Espo-Nentia');
   // Un riquadro per materia, con il numero di lezioni letto da lezioni.json.
-  for (const m of ['geografia', 'geometria', 'scienze']) await expect(page.locator(`a.card[href="animazioni/#${m}"]`)).toBeVisible();
+  for (const m of ['geografia', 'aritmetica', 'geometria', 'scienze']) await expect(page.locator(`a.card[href="animazioni/#${m}"]`)).toBeVisible();
   await expect(page.locator('a[href="animazioni/#geografia"] .n')).toHaveText('1 lezione');
   await expect(page.locator('a[href="animazioni/#geometria"] .n')).toHaveText('0 lezioni');
+  await expect(page.locator('a[href="animazioni/#aritmetica"] .n')).toHaveText('0 lezioni');
   await expect(page.locator('a[href="animazioni/#scienze"] .n')).toHaveText('2 lezioni');
   await expect(page.locator('a[href="animazioni/"]')).toBeVisible();
   for (const img of await page.locator('a.card img').all()) {
