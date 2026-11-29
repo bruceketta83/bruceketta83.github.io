@@ -10,7 +10,7 @@ Pagina di index dei giochi e delle lezioni: https://bruceketta83.github.io/
 
 Le lezioni (video, film, pagine interattive, quiz e flashcard) sono nel repo [animazioni](https://github.com/bruceketta83/animazioni): https://bruceketta83.github.io/animazioni/
 
-La sezione «Lezioni» di `index.html` ha un riquadro per materia (Geografia, Geometria, Scienze) che apre `animazioni/#materia`. Il numero di lezioni si legge da `animazioni/lezioni.json`: per una nuova lezione non serve cambiare questa pagina. Per una nuova materia copia un riquadro, cambia `href`, `data-materia`, icona, testo e copertina in `img/`.
+La sezione «Lezioni» di `index.html` ha un riquadro per materia (Geografia, Aritmetica, Geometria, Scienze) che apre `animazioni/#materia`. Il numero di lezioni si legge da `animazioni/lezioni.json`: per una nuova lezione non serve cambiare questa pagina. Per una nuova materia copia un riquadro, cambia `href`, `data-materia`, icona, testo e copertina in `img/`.
 
 ## Come aggiungere un gioco
 
